@@ -167,9 +167,9 @@
         <p class="d-meta">8 printable parts · ESP32-S3 · NFC · distance sensor · copper touch band</p>
         <button class="d-open" data-i="Smart Holmes Stereoscope">Rotate the 3D model</button>
       </div>
-      <video src="media/stereo.mp4" poster="media/stereo_poster.jpg" autoplay muted loop playsinline></video>
-      <figure class="sheet"><img src="media/stereo_drawing.jpg" alt="Technical drawing of the Smart Holmes Stereoscope" loading="lazy"><figcaption>Assembly drawing</figcaption></figure>
-      <div class="renders two"><img src="media/stereo_front.jpg" alt="" loading="lazy"><img src="media/stereo_back.jpg" alt="" loading="lazy"></div>
+      <video src="stereo.mp4" poster="stereo_poster.jpg" autoplay muted loop playsinline></video>
+      <figure class="sheet"><img src="stereo_drawing.jpg" alt="Technical drawing of the Smart Holmes Stereoscope" loading="lazy"><figcaption>Assembly drawing</figcaption></figure>
+      <div class="renders two"><img src="stereo_front.jpg" alt="" loading="lazy"><img src="stereo_back.jpg" alt="" loading="lazy"></div>
     </article>
 
     <article class="design" id="d-vision">
@@ -180,9 +180,9 @@
         <p class="d-meta">5 printable parts · PETG · XIAO ESP32-S3 Sense · ToF sensor · visor</p>
         <button class="d-open" data-i="Smart Vision Headset">Rotate the 3D model</button>
       </div>
-      <video src="media/vision.mp4" poster="media/vision_poster.jpg" autoplay muted loop playsinline></video>
-      <figure class="sheet"><img src="media/vision_drawing.jpg" alt="Technical drawing of the Smart Vision Headset" loading="lazy"><figcaption>Assembly drawing</figcaption></figure>
-      <div class="renders three"><img src="media/vision_left.jpg" alt="" loading="lazy"><img src="media/vision_back.jpg" alt="" loading="lazy"><img src="media/vision_right.jpg" alt="" loading="lazy"></div>
+      <video src="vision.mp4" poster="vision_poster.jpg" autoplay muted loop playsinline></video>
+      <figure class="sheet"><img src="vision_drawing.jpg" alt="Technical drawing of the Smart Vision Headset" loading="lazy"><figcaption>Assembly drawing</figcaption></figure>
+      <div class="renders three"><img src="vision_left.jpg" alt="" loading="lazy"><img src="vision_back.jpg" alt="" loading="lazy"><img src="vision_right.jpg" alt="" loading="lazy"></div>
     </article>
 
     <article class="design" id="d-wearable">
@@ -193,9 +193,9 @@
         <p class="d-meta">3 modules · ESP32-CAM · motion sensor · OLED · vibration feedback</p>
         <button class="d-open" data-i="Wearable AI Headset">Rotate the 3D model</button>
       </div>
-      <video src="media/wearable.mp4" poster="media/wearable_poster.jpg" autoplay muted loop playsinline></video>
-      <figure class="sheet"><img src="media/wearable_drawing.jpg" alt="Technical drawing of the Wearable AI Headset" loading="lazy"><figcaption>Assembly drawing</figcaption></figure>
-      <div class="renders two wide"><img src="media/wearable_hero.jpg" alt="" loading="lazy"><img src="media/wearable_portrait.jpg" alt="" loading="lazy"></div>
+      <video src="wearable.mp4" poster="wearable_poster.jpg" autoplay muted loop playsinline></video>
+      <figure class="sheet"><img src="wearable_drawing.jpg" alt="Technical drawing of the Wearable AI Headset" loading="lazy"><figcaption>Assembly drawing</figcaption></figure>
+      <div class="renders two wide"><img src="wearable_hero.jpg" alt="" loading="lazy"><img src="wearable_portrait.jpg" alt="" loading="lazy"></div>
     </article>
   </section>
   <section class="outro">
@@ -363,7 +363,7 @@ function smoothNormals(geo) {
 }
 function loadItem(it) {
   return new Promise(res => {
-      loader.load(`models/${it.s.file}`, gltf => {
+      loader.load(`${it.s.file}`, gltf => {
       let mesh; gltf.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
       const geo = mesh.geometry; if (!it.s.design) smoothNormals(geo);
       const src = mesh.material;
